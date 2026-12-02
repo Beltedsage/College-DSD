@@ -38,5 +38,9 @@ function submitForm() {
         if (name != "" && lesson != "" && numPeople >= 1 && numPeople <= 8) {
             console.log("hello2");
         }
+
+        else {
+            console.log("Error")
+        };
     };
 };
