@@ -58,17 +58,23 @@
 </html>
 
 <?php
-    if (isset($_POST["guess"], $_COOKIE["guess-target"])) { // If there is a cookie.
 
-        if ($_POST["guess"] === $_COOKIE["guess-target"]) { // If correct.
+    $guess = (int) $_POST["guess"];
+
+
+    if (isset($guess, $_COOKIE["guess-target"])) { // If there is a cookie.
+
+        $guess_target = $_COOKIE["guess-target"];
+
+        if ($guess === $guess_target) { // If correct.
             echo "<p>NICE</p>";
         }
 
-        else if ($_POST["guess"] >= $_COOKIE["guess-target"]) { // If too high.
+        else if ($guess >= $guess_target) { // If too high.
             echo "<p>TOO HIGH</p>";
         }
 
-        else if ($_POST["guess"] <= $_COOKIE["guess-target"]) { // If too low.
+        else if ($guess <= $guess_target) { // If too low.
             echo "<p>TOO LOW</p>";
         }
 

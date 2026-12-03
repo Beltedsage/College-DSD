@@ -6,6 +6,7 @@
         if(isset($_SESSION["guess-target"])) { // If the cookie has a value.
             unset($_SESSION["guess-target"]);
             unset($_SESSION["user-name"]);
+            unset($_SESSION["score"]);
             header("Location: higherLower_v0.3.php");
             exit();
         }
@@ -15,15 +16,50 @@
         echo "<h1>Higher or Lower - The Cookie Demo</h1>";
         echo "Welcome to the number guessing game!";
         echo"<br>";
-        echo "Cookie is not set!";
+        echo "Session is yet to open!";
+        echo "<form method='get'><input type='text' id='name' name='name' placeholder='Enter name'></form>";
         echo"<br>";
-        echo "<a href='http://localhost/GitHub/College-DSD/John-work/cookies/higherLower_v0.3.php'>Click to refresh</a>"; // Sets a new target.
+        // echo "<a href='http://localhost/GitHub/College-DSD/John-work/cookies/higherLower_v0.3.php'>Click to start game</a>"; // Sets a new target.
 
         $seconds_in_one_day = 60 * 60 * 24; // The cookie timeout is 24 hours.
         $_SESSION["guess-target"] = rand(1, 99); // Chooses a random number from 1-99.
-        $_SESSION["user-name"] = "ARCHIE TIPPETT"; // Needs to be an input - not yet done.
+        // $_SESSION["user-name"] = "ARCHIE TIPPETT"; // Needs to be an input - not yet done.
+        $_SESSION["score"] = 10;
 
     } else { // If there is already a cookie.
+
+        $_SESSION["user-name"] = $_GET["name"];
+
+        $message = "";
+
+        if (isset($_POST["guess"])) {
+
+            $guess = (int) $_POST["guess"];
+
+            if (isset($guess, $_SESSION["guess-target"])) { // If there is a cookie.
+
+                $guess_target = $_SESSION["guess-target"];
+
+                if ($guess === $guess_target) { // If correct.
+                    $message = "<p>NICE</p>";
+                }
+
+                else if ($guess >= $guess_target) { // If too high.
+                    $message = "<p>TOO HIGH</p>";
+                    $_SESSION["score"] -= 1;
+                }
+
+                else if ($guess <= $guess_target) { // If too low.
+                    $message = "<p>TOO LOW</p>";
+                    $_SESSION["score"] -= 1;
+                }
+
+                else { // If error (somehow).
+                    echo "<p>ERROR ERROR SELF DESTRUCTING</p>";
+                    die();
+                }
+            }
+        }
         
         echo "<h1>Higher or Lower - The Cookie Demo</h1>";
         echo "Cookie is set!";
@@ -33,12 +69,15 @@
         echo "<br>";
         echo "Name is: " . $_SESSION["user-name"];
         echo "<br>";
-        echo "<form id='guesser' action='higherLower_v0.3.php' method='post'>";
+        echo "<form id='guesser' action='higherLower_v0.3.php?name=" . urlencode($_SESSION["user-name"]) . "' method='post'>";
         echo "<input type='text' name='guess' />";
         echo "<p> <input type='submit' value='Submit Guess' /></p>";
         echo "</form>";
+        echo $message;
+        echo "Your current score is: " . $_SESSION["score"];
         echo "<br>";
-        echo "<a href='higherLower_v0.3.php?clear=1'>remove cookie</a>";
+        echo "<br>";
+        echo "<a href='higherLower_v0.3.php?clear=1'>Restart game</a>";
 
     }
 ?>
@@ -49,6 +88,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
     <title>Higher or Lower - Cookie Demo</title>
 
     <style>
@@ -60,25 +100,5 @@
 </body>
 </html>
 
-<?php
-    if (isset($_POST["guess"], $_SESSION["guess-target"])) { // If there is a cookie.
 
-        if ($_POST["guess"] === $_SESSION["guess-target"]) { // If correct.
-            echo "<p>NICE</p>";
-        }
-
-        else if ($_POST["guess"] >= $_SESSION["guess-target"]) { // If too high.
-            echo "<p>TOO HIGH</p>";
-        }
-
-        else if ($_POST["guess"] <= $_SESSION["guess-target"]) { // If too low.
-            echo "<p>TOO LOW</p>";
-        }
-
-        else { // If error (somehow).
-            echo "<p>ERROR ERROR SELF DESTRUCTING</p>";
-            die();
-        }
-    }
-?>
 
