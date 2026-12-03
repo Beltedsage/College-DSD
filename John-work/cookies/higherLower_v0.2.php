@@ -8,7 +8,7 @@
         }
     }
 
-    if ( ! isset($_COOKIE["guess-target"])) { // If the cookie has a value.
+    if ( ! isset($_COOKIE["guess-target"])) { // If the cookie doesn't a value.
         echo "<h1>Higher or Lower - The Cookie Demo</h1>";
         echo "Welcome to the number guessing game!";
         echo"<br>";
